@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hub Web App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Soothing, eye-friendly color palette */
+        :root {
+            --bg-main: #F3F6F4;        /* Soft off-white background */
+            --bg-card: #FFFFFF;        /* Clean soft white cards */
+            --primary: #2C6E63;        /* Calming deep sage green */
+            --primary-light: #E6F0EE;  /* Subtle green tint */
+            --text-dark: #253632;      /* Easy-to-read dark slate */
+            --text-muted: #607570;     /* Muted gray-green text */
+            --shadow: 0 6px 20px rgba(44, 110, 99, 0.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 1. Top 320x50 Banner Ad Section */
+        .top-ad-container {
+            width: 100%;
+            background-color: #E9EFEA;
+            padding: 8px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(44, 110, 99, 0.1);
+        }
+
+        .banner-ad-320x50 {
+            width: 320px;
+            height: 50px;
+            background-color: #DCE6E2;
+            border: 1px dashed var(--primary);
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Header with App Name and Side 'More' Button */
+        header {
+            background-color: var(--bg-card);
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: relative;
+        }
+
+        .app-title {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .btn-more {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid rgba(44, 110, 99, 0.2);
+            padding: 7px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .btn-more:hover {
+            background-color: var(--primary);
+            color: #fff;
+        }
+
+        /* Side Drawer (Opens on clicking 'More') */
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -260px; /* Slides in from the right side */
+            width: 250px;
+            height: 100%;
+            background-color: var(--bg-card);
+            box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+            padding: 25px 20px;
+            transition: right 0.3s ease;
+            z-index: 1000;
+        }
+
+        .side-drawer.open {
+            right: 0;
+        }
+
+        .side-drawer h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--primary-light);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.15rem;
+        }
+
+        .close-btn {
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .side-drawer ul {
+            list-style: none;
+        }
+
+        .side-drawer ul li {
+            margin-bottom: 12px;
+        }
+
+        .side-drawer ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            display: block;
+            padding: 9px 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .side-drawer ul li a:hover {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Main Content: 6 Core Options Grid */
+        main {
+            flex: 1;
+            max-width: 950px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome-text h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+
+        .welcome-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .hub-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(44, 110, 99, 0.08);
+            transition: transform 0.25s, border-color 0.25s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hub-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .hub-icon {
+            width: 56px;
+            height: 56px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 14px;
+        }
+
+        .hub-card h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .hub-card span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Bottom Footer: Language Switcher & Web Developer Email */
+        footer {
+            background-color: var(--bg-card);
+            padding: 18px 6%;
+            border-top: 1px solid rgba(44, 110, 99, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.9rem;
+        }
+
+        .lang-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dark);
+        }
+
+        .lang-box select {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(44, 110, 99, 0.3);
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            font-family: inherit;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .dev-email {
+            color: var(--text-muted);
+        }
+
+        .dev-email a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .dev-email a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Top 320x50 Banner Ad -->
+    <div class="top-ad-container">
+        <div class="banner-ad-320x50">
+            Banner Ad Space (320 × 50)
+        </div>
+    </div>
+
+    <!-- Header: App Name & Side 'More' Option -->
+    <header>
+        <div class="app-title">Smart Hub Web App</div>
+        <button class="btn-more" onclick="toggleDrawer()">
+            <span>☰</span> More
+        </button>
+    </header>
+
+    <!-- Side Drawer Menu -->
+    <aside class="side-drawer" id="sideDrawer">
+        <h3>
+            <span>More Options</span>
+            <span class="close-btn" onclick="toggleDrawer()">✕</span>
+        </h3>
+        <ul>
+            <li><a href="#">⚙️ Settings</a></li>
+            <li><a href="#">⭐ Favorites</a></li>
+            <li><a href="#">ℹ️ About App</a></li>
+            <li><a href="#">🔒 Privacy Policy</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Section: 6 Requested Options -->
+    <main>
+        <div class="welcome-text">
+            <h2>Welcome to Smart Hub</h2>
+            <p>Select a category below to get started</p>
+        </div>
+
+        <div class="hub-grid">
+            <!-- 1. Search Engine -->
+            <a href="#" class="hub-card">
+                <div class="hub-icon">🔍</div>
+                <h3>Search Engine</h3>
+                <span>Explore web search tools</span>
+            </a>
+
+            <!-- 2. Index / Webmaster -->
+            <a href="#" class="hub-card">
+                <div class="hub-icon">🌐</div>
+                <h3>Index / Webmaster</h3>
+                <span>Site indexing & analytics</span>
+            </a>
+
+            <!-- 3. Email -->
+            <a href="#" class="hub-card">
+                <div class="hub-icon">✉️</div>
+                <h3>Email</h3>
+                <span>Quick access to mail services</span>
+            </a>
+
+            <!-- 4. Social Media -->
+            <a href="#" class="hub-card">
+                <div class="hub-icon">📱</div>
+                <h3>Social Media</h3>
+                <span>Connect across platforms</span>
+            </a>
+
+            <!-- 5. AI -->
+            <a href="#" class="hub-card">
+                <div class="hub-icon">🤖</div>
+                <h3>AI</h3>
+                <span>Smart artificial intelligence tools</span>
+            </a>
+
+            <!-- 6. Antivirus -->
+            <a href="#" class="hub-card">
+                <div class="hub-icon">🛡️</div>
+                <h3>Antivirus</h3>
+                <span>Security & protection tools</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- Bottom Footer: Language Switcher & Web Developer Email -->
+    <footer>
+        <div class="lang-box">
+            <label for="language">🌐 Change Language:</label>
+            <select id="language">
+                <option value="en" selected>English</option>
+                <option value="ur">اردو (Urdu)</option>
+                <option value="ar">العربية (Arabic)</option>
+                <option value="es">Español (Spanish)</option>
+            </select>
+        </div>
+
+        <div class="dev-email">
+            Web Developer: <a href="mailto:developer@smarthub.com">developer@smarthub.com</a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleDrawer() {
+            document.getElementById('sideDrawer').classList.toggle('open');
+        }
+    </script>
+
+</body>
+</html>
