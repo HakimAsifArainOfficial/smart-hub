@@ -1,0 +1,76 @@
+<!-- 1. Search Engine Section (Top) -->
+<section id="search-engine-section" style="max-width: 720px; margin: 20px auto; padding: 20px; background: #E8F2ED; border-radius: 16px; border: 1px solid rgba(44, 110, 99, 0.15); font-family: 'Poppins', sans-serif; color: #253632;">
+    <h2 style="color: #2C6E63; font-size: 1.3rem; margin-bottom: 12px;">Search Engine</h2>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+        <input
+            type="text"
+            id="searchEngineInput"
+            placeholder="Enter keyword or URL to search..."
+            style="flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(44, 110, 99, 0.3); background: #F3F6F4; color: #253632; font-size: 0.92rem;"
+        >
+        <button
+            type="button"
+            onclick="openBaiduSearchOnly()"
+            style="padding: 10px 18px; border-radius: 10px; border: none; background: #2C6E63; color: #FFFFFF; font-size: 0.92rem; font-weight: 500; cursor: pointer;"
+        >
+            🔍 Search Engine (Baidu)
+        </button>
+    </div>
+
+    <div id="searchEngineStatus" style="font-size: 0.85rem; color: #2C6E63; min-height: 18px;"></div>
+</section>
+
+<!-- 2. Webmaster / Index Section (Bottom) -->
+<section id="webmaster-index-section" style="max-width: 720px; margin: 20px auto; padding: 20px; background: #E8F2ED; border-radius: 16px; border: 1px solid rgba(44, 110, 99, 0.15); font-family: 'Poppins', sans-serif; color: #253632;">
+    <h2 style="color: #2C6E63; font-size: 1.3rem; margin-bottom: 12px;">Webmaster / Index</h2>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+        <input
+            type="url"
+            id="webmasterUrlInput"
+            placeholder="https://your-site.com"
+            style="flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(44, 110, 99, 0.3); background: #F3F6F4; color: #253632; font-size: 0.92rem;"
+        >
+        <button
+            type="button"
+            onclick="openBaiduWebmasterOnly()"
+            style="padding: 10px 18px; border-radius: 10px; border: none; background: #2C6E63; color: #FFFFFF; font-size: 0.92rem; font-weight: 500; cursor: pointer;"
+        >
+            🌐 Webmaster / Index (Baidu)
+        </button>
+    </div>
+
+    <div id="webmasterIndexStatus" style="font-size: 0.85rem; color: #2C6E63; min-height: 18px;"></div>
+</section>
+
+<script>
+    function openBaiduSearchOnly() {
+        const input = document.getElementById('searchEngineInput');
+        const status = document.getElementById('searchEngineStatus');
+        const query = input ? input.value.trim() : '';
+
+        if (!query) {
+            window.open('https://www.baidu.com/', '_blank', 'noopener,noreferrer');
+            if (status) status.textContent = 'Opened Baidu Search.';
+            return;
+        }
+
+        const url = 'https://www.baidu.com/s?wd=' + encodeURIComponent(query);
+        window.open(url, '_blank', 'noopener,noreferrer');
+        if (status) status.textContent = 'Searched on Baidu for: ' + query;
+    }
+
+    function openBaiduWebmasterOnly() {
+        const input = document.getElementById('webmasterUrlInput');
+        const status = document.getElementById('webmasterIndexStatus');
+        const siteUrl = input ? input.value.trim() : '';
+
+        window.open('https://ziyuan.baidu.com/', '_blank', 'noopener,noreferrer');
+        if (status) {
+            status.textContent = siteUrl
+                ? 'Opened Baidu Webmaster for: ' + siteUrl
+                : 'Opened Baidu Webmaster (ZiYuan).';
+        }
+    }
+</script>
