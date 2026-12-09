@@ -206,6 +206,20 @@ function searchBrave() {
 </script>
 
 
+<script>
+function searchDuckDuckGo() {
+    const query = document.getElementById("duckSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://duckduckgo.com/?q=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+
+    
     
 </body>
 </html>
