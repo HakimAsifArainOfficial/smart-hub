@@ -720,29 +720,19 @@ function searchAnoox() {
 
 
 <script>
-function showSearchEngines() {
+
+
+    function showSearchEngines() {
     document.getElementById("searchEnginesSection").style.display = "block";
     document.getElementById("indexingToolsSection").style.display = "none";
+    document.getElementById("analyticsSection").style.display = "none";
     window.scrollTo(0, 0);
 }
 
 function showIndexingTools() {
     document.getElementById("searchEnginesSection").style.display = "none";
     document.getElementById("indexingToolsSection").style.display = "block";
-    window.scrollTo(0, 0);
-}
-
-
-
-
-
-
-
-
-function showAnalytics() {
-    document.getElementById("searchEnginesSection").style.display = "none";
-    document.getElementById("indexingToolsSection").style.display = "none";
-    document.getElementById("analyticsSection").style.display = "block";
+    document.getElementById("analyticsSection").style.display = "none";
     window.scrollTo(0, 0);
 }
 
