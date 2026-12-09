@@ -176,7 +176,18 @@ function searchBing() {
 }
 </script>
 
+<script>
+function searchBrave() {
+    const query = document.getElementById("braveSearchInput").value.trim();
 
+    if (query) {
+        window.open(
+            "https://search.brave.com/search?q=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
 
 
     
