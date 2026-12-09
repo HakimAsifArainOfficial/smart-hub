@@ -258,6 +258,28 @@
 </section>
 
 
+
+<section class="search-container">
+    <h2>🔎 Seznam Search Engine</h2>
+    <input type="text" id="seznamSearchInput" placeholder="Search the web with Seznam...">
+    <button onclick="searchSeznam()">Search Seznam</button>
+    <p id="seznamStatus"></p>
+</section>
+
+<script>
+function searchSeznam() {
+    var query = document.getElementById("seznamSearchInput").value.trim();
+    if (query) {
+        window.open("https://search.seznam.cz/?q=" + encodeURIComponent(query), "_blank");
+    }
+}
+</script>
+
+
+
+
+
+    
 <section class="search-container">
     <h2>🔍 Startpage Search Engine</h2>
 
