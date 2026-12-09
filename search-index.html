@@ -146,5 +146,23 @@
     });
 </script>
 
+
+<script>
+function searchBing() {
+    const query = document.getElementById("bingSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://www.bing.com/search?q=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+
+
+
+
+    
 </body>
 </html>
