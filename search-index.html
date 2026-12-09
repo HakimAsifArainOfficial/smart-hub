@@ -261,8 +261,36 @@
     <p id="yahooStatus"></p>
 </section>
 
+<section class="search-container">
+    <h2>🔴 Yandex Search Engine</h2>
 
+    <input
+        type="text"
+        id="yandexSearchInput"
+        placeholder="Search the web with Yandex..."
+    >
+
+    <button onclick="searchYandex()">Search Yandex</button>
+
+    <p id="yandexStatus"></p>
+</section>
     
+<section class="search-container">
+    <h2>🌐 WebCrawler Search Engine</h2>
+
+    <input
+        type="text"
+        id="webcrawlerSearchInput"
+        placeholder="Search the web with WebCrawler..."
+    >
+
+    <button onclick="searchWebCrawler()">Search WebCrawler</button>
+
+    <p id="webcrawlerStatus"></p>
+</section>
+
+
+
     
     
 
@@ -441,7 +469,33 @@ function searchYahoo() {
 }
 </script>
 
+<script>
+function searchYandex() {
+    const query = document.getElementById("yandexSearchInput").value.trim();
 
+    if (query) {
+        window.open(
+            "https://yandex.com/search/?text=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+
+<script>
+function searchWebCrawler() {
+    const query = document.getElementById("webcrawlerSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://www.webcrawler.com/search/web?q=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+
+    
     
     
 </body>
