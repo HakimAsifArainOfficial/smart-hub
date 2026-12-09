@@ -189,8 +189,78 @@
     <p id="metagerStatus"></p>
 </section>
 
+<section class="search-container">
+    <h2>🔍 Mojeek Search Engine</h2>
 
+    <input
+        type="text"
+        id="mojeekSearchInput"
+        placeholder="Search the web with Mojeek..."
+    >
+
+    <button onclick="searchMojeek()">Search Mojeek</button>
+
+    <p id="mojeekStatus"></p>
+</section>
     
+
+<section class="search-container">
+    <h2>🔵 Qwant Search Engine</h2>
+
+    <input
+        type="text"
+        id="qwantSearchInput"
+        placeholder="Search the web with Qwant..."
+    >
+
+    <button onclick="searchQwant()">Search Qwant</button>
+
+    <p id="qwantStatus"></p>
+</section>
+
+<section class="search-container">
+    <h2>🔎 SearXNG Search Engine</h2>
+
+    <input
+        type="text"
+        id="searxngSearchInput"
+        placeholder="Search the web with SearXNG..."
+    >
+
+    <button onclick="searchSearXNG()">Search SearXNG</button>
+
+    <p id="searxngStatus"></p>
+</section>
+
+
+<section class="search-container">
+    <h2>🔍 Startpage Search Engine</h2>
+
+    <input
+        type="text"
+        id="startpageSearchInput"
+        placeholder="Search the web with Startpage..."
+    >
+
+    <button onclick="searchStartpage()">Search Startpage</button>
+
+    <p id="startpageStatus"></p>
+</section>
+
+    <section class="search-container">
+    <h2>🟣 Yahoo Search Engine</h2>
+
+    <input
+        type="text"
+        id="yahooSearchInput"
+        placeholder="Search the web with Yahoo..."
+    >
+
+    <button onclick="searchYahoo()">Search Yahoo</button>
+
+    <p id="yahooStatus"></p>
+</section>
+
 
     
     
@@ -305,9 +375,73 @@ function searchMetaGer() {
 }
 </script>
 
+<script>
+function searchMojeek() {
+    const query = document.getElementById("mojeekSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://www.mojeek.com/search?q=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+
+<script>
+function searchQwant() {
+    const query = document.getElementById("qwantSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://www.qwant.com/?q=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+
+    <script>
+function searchSearXNG() {
+    const query = document.getElementById("searxngSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://searx.be/search?q=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+
+<script>
+function searchStartpage() {
+    const query = document.getElementById("startpageSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://www.startpage.com/sp/search?query=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
 
 
-    
+<script>
+function searchYahoo() {
+    const query = document.getElementById("yahooSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://search.yahoo.com/search?p=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+
+
     
     
 </body>
