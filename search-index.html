@@ -289,7 +289,19 @@
     <p id="webcrawlerStatus"></p>
 </section>
 
+<section class="search-container">
+    <h2>🌐 Anoox Search Engine</h2>
 
+    <input
+        type="text"
+        id="anooxSearchInput"
+        placeholder="Search the web with Anoox..."
+    >
+
+    <button onclick="searchAnoox()">Search Anoox</button>
+
+    <p id="anooxStatus"></p>
+</section>
 
     
     
@@ -495,7 +507,18 @@ function searchWebCrawler() {
 }
 </script>
 
-    
+    <script>
+function searchAnoox() {
+    const query = document.getElementById("anooxSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://www.anoox.com/search.php?q=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
     
     
 </body>
