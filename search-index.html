@@ -145,8 +145,54 @@
     <p id="duckStatus"></p>
 </section>
 
+<section class="search-container">
+    <h2>🌱 Ecosia Search Engine</h2>
+
+    <input
+        type="text"
+        id="ecosiaSearchInput"
+        placeholder="Search the web with Ecosia..."
+    >
+
+    <button onclick="searchEcosia()">Search Ecosia</button>
+
+    <p id="ecosiaStatus"></p>
+</section>
+    
+
+<section class="search-container">
+    <h2>🌐 Google Search Engine</h2>
+
+    <input
+        type="text"
+        id="googleSearchInput"
+        placeholder="Search the web with Google..."
+    >
+
+    <button onclick="searchGoogle()">Search Google</button>
+
+    <p id="googleStatus"></p>
+</section>
 
 
+<section class="search-container">
+    <h2>🔎 MetaGer Search Engine</h2>
+
+    <input
+        type="text"
+        id="metagerSearchInput"
+        placeholder="Search the web with MetaGer..."
+    >
+
+    <button onclick="searchMetaGer()">Search MetaGer</button>
+
+    <p id="metagerStatus"></p>
+</section>
+
+
+    
+
+    
     
     
 
@@ -219,6 +265,49 @@ function searchDuckDuckGo() {
 }
 </script>
 
+
+<script>
+function searchEcosia() {
+    const query = document.getElementById("ecosiaSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://www.ecosia.org/search?q=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+
+<script>
+function searchGoogle() {
+    const query = document.getElementById("googleSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://www.google.com/search?q=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+    
+<script>
+function searchMetaGer() {
+    const query = document.getElementById("metagerSearchInput").value.trim();
+
+    if (query) {
+        window.open(
+            "https://metager.org/meta/meta.ger3?eingabe=" + encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+</script>
+
+
+
+    
     
     
 </body>
