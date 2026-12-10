@@ -129,22 +129,31 @@
 
 
 
-
-
-    
     <script>
         function showSocialSection() {
             document.getElementById("socialSection").style.display = "block";
             document.getElementById("videoSection").style.display = "none";
+            document.getElementById("professionalSection").style.display = "none";
             window.scrollTo(0, 0);
         }
 
         function showVideoSection() {
             document.getElementById("socialSection").style.display = "none";
             document.getElementById("videoSection").style.display = "block";
+            document.getElementById("professionalSection").style.display = "none";
+            window.scrollTo(0, 0);
+        }
+
+        function showProfessionalSection() {
+            document.getElementById("socialSection").style.display = "none";
+            document.getElementById("videoSection").style.display = "none";
+            document.getElementById("professionalSection").style.display = "block";
             window.scrollTo(0, 0);
         }
     </script>
+
+
+    
 
 </body>
 </html>
