@@ -1,0 +1,11 @@
+{
+  "name": "Smart Hub",
+  "short_name": "Smart Hub",
+  "description": "Smart Hub Web App",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#7fbd7f"
+}
