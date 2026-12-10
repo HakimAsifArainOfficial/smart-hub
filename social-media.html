@@ -179,8 +179,6 @@
 
 
 
-
-
     <script>
         function showSocialSection() {
             document.getElementById("socialSection").style.display = "block";
@@ -202,7 +200,17 @@
             document.getElementById("professionalSection").style.display = "block";
             window.scrollTo(0, 0);
         }
+
+        function toggleSubMenu(subId) {
+            var element = document.getElementById(subId);
+            if (element.style.display === "none" || element.style.display === "") {
+                element.style.display = "block";
+            } else {
+                element.style.display = "none";
+            }
+        }
     </script>
+
 
 
     
