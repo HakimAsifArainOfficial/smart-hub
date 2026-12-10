@@ -127,32 +127,56 @@
             <h2>💼 Professional Platforms</h2>
             <p>Access your professional platforms here.</p>
 
-            <button type="button" onclick="window.open('https://www.linkedin.com/', '_blank', 'noopener')">
+            <!-- 1. Business Networking -->
+            <button type="button" onclick="toggleSubMenu('businessSub')">
                 💼 <strong>Business Networking</strong><br>
                 <small>Business and professional networking</small>
             </button>
+            <div id="businessSub" style="display:none; margin: 10px 0;">
+                <button type="button" onclick="window.open('https://www.linkedin.com/', '_blank', 'noopener')">💼 LinkedIn</button>
+            </div>
 
-            <button type="button" onclick="window.open('https://github.com/', '_blank', 'noopener')">
+            <!-- 2. Developer Platforms -->
+            <button type="button" onclick="toggleSubMenu('developerSub')">
                 💻 <strong>Developer Platforms</strong><br>
                 <small>Coding and software projects</small>
             </button>
+            <div id="developerSub" style="display:none; margin: 10px 0;">
+                <button type="button" onclick="window.open('https://github.com/', '_blank', 'noopener')">💻 GitHub</button>
+                <button type="button" onclick="window.open('https://gitlab.com/', '_blank', 'noopener')">🦊 GitLab</button>
+            </div>
 
-            <button type="button" onclick="window.open('https://www.upwork.com/', '_blank', 'noopener')">
+            <!-- 3. Freelancing Marketplace -->
+            <button type="button" onclick="toggleSubMenu('freelanceSub')">
                 🛠️ <strong>Freelancing Marketplace</strong><br>
                 <small>Freelancing and client projects</small>
             </button>
+            <div id="freelanceSub" style="display:none; margin: 10px 0;">
+                <button type="button" onclick="window.open('https://www.fiverr.com/', '_blank', 'noopener')">🟢 Fiverr</button>
+                <button type="button" onclick="window.open('https://www.upwork.com/', '_blank', 'noopener')">🛠️ Upwork</button>
+            </div>
 
-            <button type="button" onclick="window.open('https://www.behance.net/', '_blank', 'noopener')">
+            <!-- 4. Creative Portfolio -->
+            <button type="button" onclick="toggleSubMenu('creativeSub')">
                 🎨 <strong>Creative Portfolio</strong><br>
                 <small>Design and graphics portfolio</small>
             </button>
+            <div id="creativeSub" style="display:none; margin: 10px 0;">
+                <button type="button" onclick="window.open('https://www.behance.net/', '_blank', 'noopener')">🎨 Behance</button>
+                <button type="button" onclick="window.open('https://dribbble.com/', '_blank', 'noopener')">🏀 Dribbble</button>
+            </div>
 
-            <button type="button" onclick="window.open('https://www.glassdoor.com/', '_blank', 'noopener')">
+            <!-- 5. Company Reviews & Jobs -->
+            <button type="button" onclick="toggleSubMenu('jobsSub')">
                 🏢 <strong>Company Reviews & Jobs</strong><br>
                 <small>Company reviews and job opportunities</small>
             </button>
+            <div id="jobsSub" style="display:none; margin: 10px 0;">
+                <button type="button" onclick="window.open('https://www.glassdoor.com/', '_blank', 'noopener')">🏢 Glassdoor</button>
+            </div>
         </section>
     </div>
+
 
 
 
