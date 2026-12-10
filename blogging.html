@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogging & Publishing | Smart Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><style>
+    :root {
+        --bg-main: #F3F6F4;
+        --bg-card: #E8F2ED;
+        --primary: #2C6E63;
+        --primary-light: #E6F0EE;
+        --text-dark: #253632;
+        --text-muted: #607570;
+        --shadow: 0 6px 20px rgba(44, 110, 99, 0.07);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-dark);
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    header {
+        background-color: var(--bg-card);
+        padding: 15px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .app-title {
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    .back-btn {
+        background-color: var(--primary-light);
+        color: var(--primary);
+        border: 1px solid rgba(44,110,99,0.2);
+        padding: 7px 16px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    main {
+        flex: 1;
+        max-width: 950px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .welcome-text {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .welcome-text h2 {
+        color: var(--primary);
+        font-size: 1.6rem;
+        margin-bottom: 6px;
+    }
+
+    .welcome-text p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    .hub-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+    }
+
+    .hub-card {
+        background-color: var(--bg-card);
+        border-radius: 16px;
+        padding: 28px 20px;
+        margin: 6px 4px;
+        text-align: center;
+        text-decoration: none;
+        color: var(--text-dark);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(44,110,99,0.08);
+        transition: transform 0.25s, border-color 0.25s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hub-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary);
+    }
+
+    .hub-icon {
+        width: 56px;
+        height: 56px;
+        background-color: var(--primary-light);
+        color: var(--primary);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.7rem;
+        margin-bottom: 14px;
+    }
+
+    .hub-card h3 {
+        font-size: 1.15rem;
+        color: var(--primary);
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+
+    .hub-card span {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    footer {
+        background-color: var(--bg-card);
+        padding: 18px 6%;
+        border-top: 1px solid rgba(44,110,99,0.1);
+        text-align: center;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+        .hub-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+
+</head><body><header>
+    <div class="app-title">Smart Hub Web App</div>
+    <a href="index.html" class="back-btn">← Home</a>
+</header><main><div class="welcome-text">
+    <h2>Blogging / Publishing</h2>
+    <p>Select a platform to write and publish articles</p>
+</div>
+
+<div class="hub-grid">
+
+    <a href="https://www.blogger.com/" target="_blank" rel="noopener" class="hub-card">
+        <div class="hub-icon">🟠</div>
+        <h3>Blogger</h3>
+        <span>Create and publish blog posts</span>
+    </a>
+
+    <a href="https://ghost.org/" target="_blank" rel="noopener" class="hub-card">
+        <div class="hub-icon">👻</div>
+        <h3>Ghost</h3>
+        <span>Publishing and newsletter platform</span>
+    </a>
+
+    <a href="https://medium.com/" target="_blank" rel="noopener" class="hub-card">
+        <div class="hub-icon">⚫</div>
+        <h3>Medium</h3>
+        <span>Read and publish articles</span>
+    </a>
+
+    <a href="https://www.tumblr.com/" target="_blank" rel="noopener" class="hub-card">
+        <div class="hub-icon">🔵</div>
+        <h3>Tumblr</h3>
+        <span>Share posts and creative content</span>
+    </a>
+
+    <a href="https://wordpress.com/" target="_blank" rel="noopener" class="hub-card">
+        <div class="hub-icon">🌐</div>
+        <h3>WordPress</h3>
+        <span>Create and manage websites and blogs</span>
+    </a>
+
+</div>
+
+</main><footer>
+    Smart Hub Web App
+</footer></body>
+</html>
