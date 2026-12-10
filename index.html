@@ -592,21 +592,6 @@
         </div>
     </footer>
 
-    <script>
-        function toggleDrawer() {
-            document.getElementById('sideDrawer').classList.toggle('open');
-        }
-
-        function toggleHomeSubMenu(subId) {
-            var element = document.getElementById(subId);
-            if (!element) return;
-            var isHidden = window.getComputedStyle(element).display === "none";
-            element.style.display = isHidden ? "block" : "none";
-            if (isHidden) {
-                element.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
-        }
-    </script>
 
 
 
