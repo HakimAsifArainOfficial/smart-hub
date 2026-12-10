@@ -201,14 +201,28 @@
             window.scrollTo(0, 0);
         }
 
-        function toggleSubMenu(subId) {
-            var element = document.getElementById(subId);
-            if (element.style.display === "none" || element.style.display === "") {
-                element.style.display = "block";
-            } else {
-                element.style.display = "none";
+                function toggleSubMenu(subId) {
+            var allSubMenus = [
+                'businessSub',
+                'developerSub',
+                'freelanceSub',
+                'creativeSub',
+                'jobsSub'
+            ];
+
+            var targetElement = document.getElementById(subId);
+            var isAlreadyOpen = targetElement.style.display === "block";
+
+            for (var i = 0; i < allSubMenus.length; i++) {
+                document.getElementById(allSubMenus[i]).style.display = "none";
+            }
+
+            if (!isAlreadyOpen) {
+                targetElement.style.display = "block";
             }
         }
+
+        
     </script>
 
 
