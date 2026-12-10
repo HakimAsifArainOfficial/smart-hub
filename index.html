@@ -458,15 +458,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
             
             <!-- 5. Ads and Shopping -->
             <a href="#" class="hub-card">
@@ -602,10 +593,27 @@
     </footer>
 
     <script>
+
+
         function toggleDrawer() {
             document.getElementById('sideDrawer').classList.toggle('open');
         }
+
+        function toggleHomeSubMenu(subId) {
+            var element = document.getElementById(subId);
+            if (!element) return;
+            if (element.style.display === "none" || element.style.display === "") {
+                element.style.display = "block";
+            } else {
+                element.style.display = "none";
+            }
+        }
     </script>
+
+
+
+        
+
 
 
 
